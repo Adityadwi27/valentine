@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Untuk Kamu 🤍</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Inter:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  height: 100vh;
+  overflow: hidden;
+  font-family: 'Inter', sans-serif;
+  color: #3b2b2b;
+  background:
+    radial-gradient(circle at top left, #ffd6e8, transparent 60%),
+    radial-gradient(circle at bottom right, #ffe6cc, transparent 60%),
+    linear-gradient(180deg, #ffb3c6, #fff0f5);
+}
+
+/* FLOATING LOVE */
+.floating {
+  position: absolute;
+  top: -10%;
+  animation: fall linear infinite;
+  opacity: 0.7;
+}
+@keyframes fall {
+  to { transform: translateY(120vh) rotate(360deg); }
+}
+
+/* CENTER */
+.container {
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  text-align: center;
+  z-index: 2;
+  position: relative;
+}
+
+/* ENVELOPE */
+.envelope, .card {
+  background: rgba(255,255,255,0.92);
+  padding: 38px 30px;
+  border-radius: 26px;
+  max-width: 420px;
+  box-shadow: 0 25px 50px rgba(0,0,0,0.18);
+  animation: fade 0.8s ease;
+}
+
+.card { display: none; }
+
+@keyframes fade {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+h1, h2 {
+  font-family: 'Playfair Display', serif;
+  margin-bottom: 18px;
+}
+
+p {
+  font-size: 1rem;
+  line-height: 1.85;
+}
+
+button {
+  margin-top: 28px;
+  padding: 14px 30px;
+  border: none;
+  border-radius: 30px;
+  background: linear-gradient(135deg, #ff5f9e, #ff8fab);
+  color: white;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+/* MUSIC LABEL */
+.music {
+  position: fixed;
+  bottom: 18px;
+  right: 18px;
+  background: white;
+  padding: 10px 16px;
+  border-radius: 30px;
+  font-size: 0.85rem;
+  display: none;
+  z-index: 3;
+}
+</style>
+</head>
+
+<body>
+
+<!-- MUSIC -->
+<audio id="music" loop>
+  <source src="tanpakamu.mp3" type="audio/mpeg">
+</audio>
+
+<!-- FLOATING ICONS -->
+<script>
+const icons = ["❤️","🌹","💖","💘"];
+for(let i=0;i<28;i++){
+  let span = document.createElement("span");
+  span.className = "floating";
+  span.innerText = icons[Math.floor(Math.random()*icons.length)];
+  span.style.left = Math.random()*100 + "%";
+  span.style.animationDuration = (6 + Math.random()*6) + "s";
+  span.style.fontSize = (18 + Math.random()*22) + "px";
+  document.body.appendChild(span);
+}
+</script>
+
+<div class="container">
+
+  <!-- ENVELOPE -->
+  <div class="envelope" id="envelope">
+    <h1>Untuk Kamu 🤍</h1>
+    <p>
+      Ada surat kecil yang aku simpan.<br>
+      Isinya tentang kamu,<br>
+      dan perasaanku.
+    </p>
+    <button onclick="openLetter()">Buka Surat</button>
+  </div>
+
+  <!-- CONTENT -->
+  <div class="card" id="card">
+    <h2 id="title"></h2>
+    <p id="text"></p>
+    <button id="nextBtn" onclick="nextPage()">Lanjut</button>
+  </div>
+
+</div>
+
+<div class="music" id="musicLabel">🎶 Lagu diputar</div>
+
+<script>
+const pages = [
+  {
+    title: "Halaman Pertama",
+    text: "Aku nggak tahu sejak kapan, tapi pelan-pelan kamu jadi seseorang yang paling sering aku doakan. Bukan karena aku harus, tapi karena hatiku selalu ingin kamu baik-baik saja."
+  },
+  {
+    title: "Tentang Kamu",
+    text: "Kamu datang dengan cara yang sederhana. Tanpa janji besar, tanpa usaha berlebihan. Tapi justru itu yang membuatmu istimewa. Kamu hadir, dan itu cukup."
+  },
+  {
+    title: "Tentang Kita",
+    text: "Kita punya cerita yang nggak selalu rapi. Ada hari lelah, ada hari diam. Tapi anehnya, aku selalu ingin tetap di sini. Bersamamu."
+  },
+  {
+    title: "Hal Kecil",
+    text: "Aku mencintai caramu memperhatikan hal-hal kecil. Caramu peduli tanpa ribut. Caramu membuat aku merasa diterima, bahkan saat aku nggak sempurna."
+  },
+  {
+    title: "Janji",
+    text: "Aku nggak menjanjikan dunia. Tapi aku menjanjikan diriku. Untuk tetap tinggal. Untuk belajar. Untuk memilih kamu, berulang kali."
+  },
+  {
+    title: "Happy Valentine’s Day ❤️",
+    text: "Terima kasih sudah menjadi tempat pulang yang paling hangat. Aku cinta kamu. Hari ini, besok, dan seterusnya."
+  }
+];
+
+let index = 0;
+
+function openLetter(){
+  document.getElementById("envelope").style.display = "none";
+  document.getElementById("card").style.display = "block";
+  document.getElementById("music").play();
+  document.getElementById("musicLabel").style.display = "block";
+  showPage();
+}
+
+function showPage(){
+  document.getElementById("title").innerText = pages[index].title;
+  document.getElementById("text").innerText = pages[index].text;
+
+  if(index === pages.length - 1){
+    document.getElementById("nextBtn").style.display = "none";
+  }
+}
+
+function nextPage(){
+  if(index < pages.length - 1){
+    index++;
+    showPage();
+  }
+}
+</script>
+
+</body>
+</html>
